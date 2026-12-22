@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   // `npm run preview` builds each variant into its own folder so the regular .next build is left alone
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async rewrites() {
-    return [{ source: "/overdraft/privacy", destination: "/overdraft/privacy.html" }];
+    return ["overdraft", "last-lamp-down"].map((game) => ({ source: `/${game}/privacy`, destination: `/${game}/privacy.html` }));
   },
   images: {
     remotePatterns: [
